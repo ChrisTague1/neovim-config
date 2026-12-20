@@ -5,15 +5,22 @@ return {
         "nvim-lua/plenary.nvim",
         "nvim-tree/nvim-web-devicons",
         "MunifTanjim/nui.nvim",
-        {"3rd/image.nvim", opts = {}}, -- Optional image support in preview window: See `# Preview Mode` for more information
+        { "3rd/image.nvim", opts = {} },
     },
     keys = {
         { "<leader>e", "<cmd>Neotree toggle<cr>", desc = "Toggle Explorer" },
     },
-    lazy = false, -- neo-tree will lazily load itself
+    lazy = false,
     ---@module "neo-tree"
     ---@type neotree.Config?
     opts = {
-        -- fill any relevant options here
+        filesystem = {
+            filtered_items = {
+                visible = true,
+                hide_dotfiles = false,
+                hide_gitignored = false,
+                hide_hidden = false,
+            },
+        },
     },
 }
